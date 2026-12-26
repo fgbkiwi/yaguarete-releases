@@ -25,7 +25,7 @@ sudo apt install ./Yaguarete_<versão>_amd64.deb
 
 ## Conferir o arquivo baixado (opcional)
 
-Cada instalador vem com um arquivo `.sha256` na mesma Release. O aplicativo faz essa conferência sozinho ao atualizar; para conferir à mão:
+Cada instalador vem com um arquivo `.sha256` na mesma Release. Para conferir:
 
 ```powershell
 (Get-FileHash .\Yaguarete_<versão>.exe -Algorithm SHA256).Hash
@@ -37,7 +37,7 @@ sha256sum -c Yaguarete_<versão>_amd64.deb.sha256
 
 ## Atualizações
 
-Uma vez por dia o Yaguareté consulta esta página de Releases. Havendo versão nova, aparece um aviso no alto da tela com **Baixar e instalar**, **Página da versão** e **Depois**. O instalador só é aberto depois de conferido pelo SHA-256; feche o Yaguareté antes de concluir a instalação. Processos, ajustes e acervo não são alterados. Sem internet, o aplicativo segue normalmente, sem aviso.
+Para atualizar, baixe o instalador da [última Release](https://github.com/fgbkiwi/yaguarete-releases/releases/latest), feche o Yaguareté e instale por cima da versão atual. Processos, ajustes e acervo não são alterados.
 
 ## Onde ficam os dados
 
