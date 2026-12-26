@@ -21,7 +21,7 @@ Se o Windows exibir o aviso do SmartScreen ("O Windows protegeu o computador"), 
 sudo apt install ./Yaguarete_<versão>_amd64.deb
 ```
 
-3. Abra o **Yaguareté** pelo menu de aplicativos, ou rode `yaguarete` no terminal. No Linux o aplicativo abre no navegador padrão e continua rodando até ser encerrado (Ctrl+C no terminal, ou `pkill -f yaguarete_launcher`).
+3. Abra o **Yaguareté** pelo menu de aplicativos, ou rode `yaguarete` no terminal. No Linux o aplicativo abre no navegador padrão e encerra automaticamente ao fechar a aba (ou com Ctrl+C no terminal).
 
 ## Conferir o arquivo baixado (opcional)
 
