@@ -1,7 +1,7 @@
 # Política de Privacidade — Yaguareté
 
-**Última atualização:** 26 de dezembro de 2026  
-**Versão:** 1.0  
+**Última atualização:** 27 de dezembro de 2026  
+**Versão:** 1.1  
 **Aplicativo:** Yaguareté (Windows / Microsoft Store e instaladores oficiais)  
 **Repositório oficial de distribuição:** <https://github.com/fgbkiwi/yaguarete-releases>
 
@@ -26,26 +26,28 @@ O **Yaguareté** é um aplicativo desktop de auxílio à atividade jurisdicional
 
 Por essa arquitetura, há uma distinção clara entre duas esferas de tratamento:
 
-1. **Dados tratados pelo Desenvolvedor (Controlador do Serviço de Ativação):** limitam-se estritamente aos dados necessários para verificar o e-mail institucional, emitir e validar a licença de uso do aplicativo, prevenir abusos no servidor de ativação e, quando habilitado, provisionar chave temporária de teste.
+1. **Dados tratados pelo Desenvolvedor (Controlador do Serviço de Ativação — somente quando ativado por e-mail institucional):** a ativação por e-mail `@trt10.jus.br` é **opcional**. Caso o usuário opte por ativar o aplicativo com e-mail institucional, o tratamento limita-se estritamente aos dados necessários para verificar o e-mail, emitir e validar a licença de uso, prevenir abusos no servidor de ativação e, quando habilitado, provisionar chave temporária de teste. Caso o usuário escolha **Configurar com minhas próprias chaves em Ajustes**, **nenhum dado pessoal é enviado ao desenvolvedor nem ao serviço de ativação**.
 2. **Dados processados localmente no dispositivo do usuário:** autos processuais (PDF/Markdown), decisões anteriores do acervo, orientações de julgamento e redação, minutas geradas, exportações em DOCX, métricas locais de desempenho, áudios de ditado, credenciais do PJe e chaves de API **nunca são enviados ao desenvolvedor**. Quanto aos dados pessoais — inclusive eventuais **dados pessoais sensíveis** (art. 11 da LGPD), como informações sobre saúde, filiação sindical ou origem racial — presentes nos autos judiciais ou no acervo de decisões, o **usuário e/ou o órgão do Poder Judiciário ao qual está vinculado** atuam como **Controladores** (art. 5º, VI, e art. 23 da LGPD), cabendo-lhes escolher os provedores de inteligência artificial (locais ou em nuvem), marcar corretamente processos sob **segredo de justiça** e observar a LGPD e as normativas do Conselho Nacional de Justiça (CNJ) e do respectivo tribunal.
 
 ---
 
 ## 3. Quais Dados São Tratados, Finalidades e Bases Legais
 
-### 3.1. Dados tratados pelo Serviço de Ativação e Licenciamento (`ativacao.cloud-in-a.com`)
+### 3.1. Dados tratados pelo Serviço de Ativação e Licenciamento (`ativacao.cloud-in-a.com`) — opcional
 
-Para restringir a ativação a magistrados e servidores autorizados e gerenciar a validade das licenças, o aplicativo comunica-se com o serviço de ativação apenas durante o processo de ativação e em verificações periódicas de validade/revogação (no máximo uma verificação diária, com período de graça offline de 14 dias).
+A ativação por e-mail institucional `@trt10.jus.br` é **opcional**, voltada a magistrados e servidores da Justiça do Trabalho da 10ª Região que desejem ativar a licença institucional e, quando habilitado, receber chave temporária de teste. Quando escolhida, o aplicativo comunica-se com o serviço de ativação apenas durante o processo de ativação e em verificações periódicas de validade/revogação (no máximo uma verificação diária, com período de graça offline de 14 dias).
+
+Caso o usuário opte na tela inicial (ou em **Ajustes → Ativação e licença**) por **Configurar com minhas próprias chaves em Ajustes**, nenhum e-mail é coletado e o aplicativo **não** realiza solicitações de ativação nem verificações de licença no servidor `ativacao.cloud-in-a.com`.
 
 | Categoria de dado | Descrição técnica | Finalidade | Base legal (LGPD) |
 |---|---|---|---|
-| **E-mail institucional** | Endereço `@trt10.jus.br` informado pelo usuário na tela de ativação | Enviar código de verificação de uso único (OTP), emitir e validar a licença vinculada ao endereço institucional e controlar eventual revogação | Execução de contrato ou procedimentos preliminares (art. 7º, V) |
+| **E-mail institucional** | Endereço `@trt10.jus.br` informado opcionalmente pelo usuário na tela de ativação | Enviar código de verificação de uso único (OTP), emitir e validar a licença vinculada ao endereço institucional e controlar eventual revogação | Execução de contrato ou procedimentos preliminares (art. 7º, V) |
 | **Código de verificação (OTP) em hash** | Código temporário armazenado exclusivamente sob *hash* criptográfico SHA-256 com sal, status de uso e data de expiração (15 minutos) | Comprovar a titularidade do endereço de e-mail institucional durante a ativação | Execução de contrato (art. 7º, V) e segurança/prevenção à fraude (art. 7º, IX) |
 | **Metadados da licença** | Identificador único da licença (`jti`), e-mail institucional, datas de emissão e expiração e indicador de revogação; token assinado criptograficamente com Ed25519 | Permitir conferência local e remota da validade da autorização de uso e eventual revogação | Execução de contrato (art. 7º, V) |
 | **Endereço IP** | Endereço IP da requisição aos endpoints `/v1/solicitar` e `/v1/confirmar` | Limitação de taxa (*rate limiting*) para prevenir abuso, envio massivo de e-mails e tentativas de força bruta | Legítimo interesse para segurança e prevenção à fraude (art. 7º, IX) |
 | **Registro de chave temporária de teste (quando habilitado)** | E-mail institucional, *hash* identificador da chave (`key_hash`), rótulo da chave, datas de criação/expiração, teto de consumo em dólares, mês de referência e status de revogação | Conceder, limitar (uma chave por e-mail e cota mensal) e revogar chave temporária de avaliação na plataforma OpenRouter | Execução de contrato / procedimentos preliminares (art. 7º, V) |
 
-O aplicativo também pode consultar o endpoint público `GET /v1/preset-teste` do serviço de ativação para obter a lista recomendada de modelos de IA, sem envio de dados pessoais do usuário.
+O aplicativo também pode consultar o endpoint público `GET /v1/preset-teste` do serviço de ativação quando o usuário aciona o preenchimento automático de modelos recomendados do OpenRouter, sem envio de dados pessoais do usuário.
 
 ### 3.2. Dados armazenados exclusivamente no dispositivo do usuário
 
@@ -54,7 +56,7 @@ Os dados abaixo permanecem sob controle exclusivo do usuário, na pasta local de
 - **Documentos judiciais e acervo:** arquivos PDF, Markdown, manifestos, decisões anteriores, catálogo em banco de dados local (`yaguarete.sqlite3`), base vetorial local (`LanceDB`), análises, revisões e minutas exportadas em `.docx`.
 - **Configurações e identificação funcional para exportação (`ajustes.json`):** preferências de modelos, orientações do juiz, cabeçalho do órgão julgador, cidade, nome do magistrado e cargo (utilizados apenas na formatação local da minuta `.docx`), além de eventual CPF informado pelo usuário caso opte por habilitar a consulta automática de expedientes no PJe.
 - **Credenciais e segredos (Cofre do Sistema Operacional):** chaves de API dos provedores de IA, senha e segredo de autenticação em dois fatores (TOTP) do PJe, chave da Groq (se configurada) e o token assinado da licença ficam armazenados exclusivamente no cofre nativo do sistema operacional (*Windows Credential Manager*, *macOS Keychain* ou *Linux Secret Service*) — jamais em texto puro em arquivos de configuração ou registros (*logs*).
-- **Metadados locais da licença e da chave OpenRouter:** arquivos locais `licenca.json` e `openrouter_estado.json` guardam apenas informações de estado (datas de validade/verificação, teto e saldo estimado da chave), sem armazenar chaves secretas.
+- **Metadados locais da licença e da chave OpenRouter:** arquivos locais `licenca.json` e `openrouter_estado.json` guardam apenas informações de estado (opção pelo modo de chaves próprias ou datas de validade/verificação da licença, teto e saldo estimado da chave), sem armazenar chaves secretas.
 - **Métricas locais de desempenho e custos:** o aplicativo grava localmente (no SQLite e em arquivos `desempenho_<maquina>.jsonl`, identificados por um código aleatório local `maquina.id`) tempos de execução, contagem de tokens e estimativas de custo para auditoria operacional do próprio usuário. **Essas métricas não são enviadas ao desenvolvedor.** Ao exportar relatórios de desempenho, o usuário pode escolher o **modo anonimizado**, que substitui o número CNJ por código genérico (`PROC-...`) e remove nomes das partes, caminhos de arquivo e conteúdo jurídico.
 
 ### 3.3. O que o Yaguareté NÃO coleta
@@ -72,7 +74,7 @@ O Yaguareté **não** coleta nem utiliza:
 | Recurso / Permissão | Uso no Yaguareté | Controle pelo usuário |
 |---|---|---|
 | **Microfone** | Utilizado exclusivamente para o recurso opcional de **ditado por voz** nos campos de revisão de diretrizes e minutas. O áudio capturado é processado **apenas em memória** (`BytesIO`), nunca gravado em disco nem registrado em *logs*. | Só é acionado quando o usuário clica no botão de microfone e autoriza o acesso no sistema. Por padrão, a transcrição é 100% local (`faster-whisper`). O envio à nuvem (Groq) começa desligado, exige configuração manual e é bloqueado em processos sob segredo de justiça. |
-| **Acesso à Internet / Rede** | Ativação e validação periódica da licença; comunicação com os provedores de IA, busca de precedentes ou bases vetoriais **escolhidos pelo usuário**; download sob demanda de modelos/binários locais (Hugging Face e GitHub); consulta pública de enunciados oficiais do TST e calendário do TRT10; consulta opcional ao PJe. | O usuário escolhe livremente entre provedores em nuvem ou execução 100% local (Ollama / `llama.cpp` + LanceDB + BGE-M3 + `faster-whisper`). A licença opera offline por até 14 dias após a última verificação. |
+| **Acesso à Internet / Rede** | Ativação e validação periódica da licença (somente quando o usuário opta pela ativação com e-mail `@trt10.jus.br`); comunicação com os provedores de IA, busca de precedentes ou bases vetoriais **escolhidos pelo usuário**; download sob demanda de modelos/binários locais (Hugging Face e GitHub); consulta pública de enunciados oficiais do TST e calendário do TRT10; consulta opcional ao PJe. | O usuário escolhe livremente entre provedores em nuvem ou execução 100% local (Ollama / `llama.cpp` + LanceDB + BGE-M3 + `faster-whisper`). No modo com chaves próprias e modelos locais, o aplicativo pode operar inteiramente offline; quando ativada por e-mail, a licença opera offline por até 14 dias após a última verificação. |
 | **Sistema de Arquivos Local** | Leitura dos PDFs/Markdown e decisões nas pastas escolhidas pelo usuário, gravação do banco de dados local e exportação de minutas `.docx` e relatórios. | Totalmente restrito às pastas selecionadas pelo usuário e ao diretório local de dados do aplicativo. |
 | **Cofre de Credenciais do SO** | Guarda segura de chaves de API, token da licença e credenciais opcionais do PJe (*Windows Credential Manager*). | O usuário pode remover chaves, credenciais e licença a qualquer momento pela aba **Ajustes** ou pelo gerenciador de credenciais do sistema operacional. |
 
@@ -80,9 +82,9 @@ O Yaguareté **não** coleta nem utiliza:
 
 ## 5. Compartilhamento de Dados com Terceiros e Serviços Externos
 
-### 5.1. Operadores vinculados ao Serviço de Ativação
+### 5.1. Operadores vinculados ao Serviço de Ativação (quando ativado por e-mail)
 
-Para operar o serviço de ativação (`ativacao.cloud-in-a.com`), o Controlador utiliza os seguintes provedores de infraestrutura, estritamente limitados à finalidade descrita:
+Quando o usuário opta pela ativação com e-mail institucional `@trt10.jus.br`, o Controlador utiliza os seguintes provedores de infraestrutura para operar o serviço de ativação (`ativacao.cloud-in-a.com`), estritamente limitados à finalidade descrita:
 
 - **Hostinger (hospedagem VPS e Hostinger Email / SMTP):** hospedagem da API de ativação e envio transacional do e-mail com o código OTP para o endereço institucional do usuário.
 - **Cloudflare (Cloudflare Tunnel / proxy HTTPS):** roteamento seguro e proteção de rede do tráfego HTTPS até o serviço de ativação.
@@ -123,10 +125,10 @@ Para mitigar riscos de exposição de dados sigilosos ou sensíveis, o Yaguaret�
 
 A transferência internacional de dados pode ocorrer em duas situações:
 
-1. **Serviço de ativação e chave de teste:** a infraestrutura de hospedagem, envio de e-mail, proxy HTTPS (Hostinger e Cloudflare) e, quando habilitada, a emissão de chave temporária de teste via **OpenRouter, Inc.** podem envolver servidores situados fora do Brasil (como Estados Unidos ou União Europeia), operando sob criptografia em trânsito (HTTPS/TLS) e apenas com o mínimo de dados indispensável (e-mail institucional e metadados técnicos de ativação).
+1. **Serviço de ativação e chave de teste (somente quando o usuário opta pela ativação com e-mail `@trt10.jus.br`):** a infraestrutura de hospedagem, envio de e-mail, proxy HTTPS (Hostinger e Cloudflare) e, quando habilitada, a emissão de chave temporária de teste via **OpenRouter, Inc.** podem envolver servidores situados fora do Brasil (como Estados Unidos ou União Europeia), operando sob criptografia em trânsito (HTTPS/TLS) e apenas com o mínimo de dados indispensável (e-mail institucional e metadados técnicos de ativação).
 2. **Provedores externos escolhidos pelo usuário:** o envio de dados processuais ou áudios a provedores em nuvem (como Anthropic, OpenAI, Google, xAI, OpenRouter, Nous Research, TypeSafe AI, Groq ou Supabase) ocorre exclusivamente por decisão e configuração do usuário, sujeito às garantias, cláusulas contratuais e políticas de privacidade de cada provedor, nos termos do art. 33 da LGPD.
 
-Usuários que desejarem evitar integralmente a transferência internacional de conteúdo processual podem operar o aplicativo utilizando apenas provedores locais (`Ollama` ou `llama.cpp`), base vetorial local (`LanceDB`), embeddings locais (`BGE-M3`) e ditado por voz local (`faster-whisper`).
+Usuários que desejarem evitar integralmente qualquer transferência internacional de dados podem optar pelo modo de **chaves próprias** (sem ativação por e-mail) e operar o aplicativo utilizando apenas provedores locais (`Ollama` ou `llama.cpp`), base vetorial local (`LanceDB`), embeddings locais (`BGE-M3`) e ditado por voz local (`faster-whisper`).
 
 ---
 
@@ -172,7 +174,7 @@ Nos termos dos arts. 18 e 19 da LGPD, o titular dos dados pessoais tratados pelo
 10. **Oposição** ao tratamento realizado com fundamento em uma das hipóteses de dispensa de consentimento, em caso de descumprimento da LGPD;
 11. **Peticionamento** em relação aos seus dados perante a **Autoridade Nacional de Proteção de Dados (ANPD)** (<https://www.gov.br/anpd>).
 
-**Como exercer seus direitos:** envie solicitação para o canal de contato do Encarregado (DPO) indicado na Seção 1, preferencialmente a partir do endereço institucional `@trt10.jus.br` utilizado na ativação (para comprovação de titularidade e segurança contra solicitações indevidas). As requisições serão respondidas em formato simplificado imediatamente ou por meio de declaração clara e completa no prazo de até **15 (quinze) dias**, contado da data do requerimento (art. 19 da LGPD).
+**Como exercer seus direitos:** caso tenha utilizado o serviço de ativação por e-mail institucional, envie solicitação para o canal de contato do Encarregado (DPO) indicado na Seção 1, preferencialmente a partir do endereço institucional `@trt10.jus.br` utilizado na ativação (para comprovação de titularidade e segurança contra solicitações indevidas). As requisições serão respondidas em formato simplificado imediatamente ou por meio de declaração clara e completa no prazo de até **15 (quinze) dias**, contado da data do requerimento (art. 19 da LGPD).
 
 > **Observação sobre dados locais:** em relação aos documentos processuais, decisões, minutas e configurações salvos exclusivamente no computador do usuário, o acesso, correção, exportação e eliminação são realizados diretamente pelo próprio usuário no aplicativo ou no sistema de arquivos local, uma vez que o desenvolvedor não tem acesso a esses arquivos.
 
