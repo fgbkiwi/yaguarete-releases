@@ -23,6 +23,15 @@ sudo apt install ./Yaguarete_<versão>_amd64.deb
 
 3. Abra o **Yaguareté** pelo menu de aplicativos, ou rode `yaguarete` no terminal. No Linux o aplicativo abre no navegador padrão e encerra automaticamente ao fechar a aba (ou com Ctrl+C no terminal).
 
+## Primeiro uso
+
+Ao abrir o aplicativo pela primeira vez, você pode escolher um de dois caminhos:
+
+- **Ativação com e-mail institucional (`@trt10.jus.br`):** destinada a juízes e servidores da Justiça do Trabalho da 10ª Região. Informe o e-mail institucional para receber o código de autorização (e, quando o modo de teste estiver ativo, a chave temporária do OpenRouter com os modelos recomendados já preenchidos).
+- **Chaves próprias (sem e-mail `@trt10.jus.br`):** clique em **Configurar com minhas próprias chaves em Ajustes** para dispensar a ativação por e-mail e abrir diretamente a tela de **Ajustes**, onde você pode cadastrar suas próprias chaves de API (OpenRouter, Anthropic, OpenAI, Google Gemini, xAI, Nous Research) ou configurar modelos locais (Ollama / `llama.cpp`).
+
+A escolha pode ser alterada a qualquer momento em **Ajustes → Ativação e licença**.
+
 ## Conferir o arquivo baixado (opcional)
 
 Cada instalador vem com um arquivo `.sha256` na mesma Release. Para conferir:
